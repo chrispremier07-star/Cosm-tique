@@ -53,6 +53,8 @@ button.ul{border:0;cursor:pointer;background-color:transparent;padding:0 0 4px}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}.ln>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--e);transition-delay:var(--d,0s)}
 .in .ln>span,.ln.in>span{transform:none}
 </style>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-192.png"><meta name="theme-color" content="#FBF7F2">
+<script src="config.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -60,6 +62,10 @@ button.ul{border:0;cursor:pointer;background-color:transparent;padding:0 0 4px}
  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/></symbol>
  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -119,7 +125,7 @@ nav.main a.on{color:var(--ink)}
   <a class="brand" href="#accueil" aria-label="Mercy Cares, accueil"><svg><use href="#logo"/></svg><b>MERCY CARES</b></a>
   <div class="tools">
    <button class="tb" data-open="search" aria-label="Rechercher"><svg class="ic"><use href="#i-search"/></svg></button>
-   <a class="tb hide-s" href="#compte" aria-label="Mon espace"><svg class="ic"><use href="#i-user"/></svg></a>
+   <a class="tb hide-s" href="#compte" aria-label="Mon espace"><svg class="ic"><use href="#i-user"/></svg><span class="cnt ntc" aria-label="Notifications non lues"></span></a>
    <a class="tb hide-s" href="#compte-favoris" aria-label="Mes favoris"><svg class="ic"><use href="#i-heart"/></svg><span class="cnt" id="wishCnt"></span></a>
    <button class="tb" data-open="cart" aria-label="Ouvrir le panier" id="cartBtn"><svg class="ic"><use href="#i-bag"/></svg><span class="cnt" id="cartCnt"></span></button>
   </div>
@@ -443,7 +449,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
   <div class="cols">
    <div><p style="font-family:Fraunces,Georgia,serif;font-weight:300;font-size:23px;line-height:1.3;color:var(--ink);max-width:14em">Des soins authentiques, choisis avec exigence pour révéler l'éclat de chaque peau.</p><p style="margin-top:18px;font-size:14px">Riviera Palmeraie, Rosier programme 4, Abidjan</p></div>
    <div><h4>Boutique</h4><a href="#boutique">Tout le catalogue</a><a href="#gamme-radiance">Radiance</a><a href="#gamme-caramel">Caramel</a><a href="#gamme-banana">Banana Oil</a><a href="#gamme-venus">Vénus</a></div>
-   <div><h4>Aide</h4><a href="#compte">Mon espace</a><a href="#diagnostic">Diagnostic éclat</a><a href="#faq">Questions fréquentes</a><a href="#contact">Contact</a></div>
+   <div><h4>Aide</h4><a href="#compte">Mon espace</a><a href="#confidentialite">Confidentialité</a><a href="#diagnostic">Diagnostic éclat</a><a href="#faq">Questions fréquentes</a><a href="#contact">Contact</a></div>
    <div><h4>Nous suivre</h4><a href="https://www.facebook.com/profile.php?id=100064839545253" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@mercy.cares7" target="_blank" rel="noopener">TikTok · @mercy.cares7</a><a href="https://wa.me/2250748591994" target="_blank" rel="noopener">WhatsApp · 07 48 59 19 94</a><a href="mailto:mercycaresauthentique@gmail.com">mercycaresauthentique@gmail.com</a></div>
   </div>
   <p class="wm" aria-hidden="true">Mercy <em>Cares</em></p>
@@ -455,7 +461,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px
  <a href="#boutique" data-bn="boutique"><svg class="ic"><use href="#i-grid"/></svg>Boutique</a>
  <button data-open="search"><svg class="ic"><use href="#i-search"/></svg>Recherche</button>
  <button data-open="cart" id="cartBtn2"><svg class="ic"><use href="#i-bag"/></svg>Panier<span class="cnt" id="cartCnt2"></span></button>
- <a href="#compte" data-bn="compte"><svg class="ic"><use href="#i-user"/></svg>Compte</a>
+ <a href="#compte" data-bn="compte"><svg class="ic"><use href="#i-user"/></svg><span class="cnt ntc"></span>Compte</a>
 </nav>
 
 <style>
@@ -923,6 +929,51 @@ footer .wm{font-size:clamp(48px,10.8vw,166px);font-weight:250;letter-spacing:-.0
 .fogged .fgn{filter:blur(10px);opacity:.45;user-select:none}
 .fogged .dzr-routine,.fogged .dzr-foot{display:none}
 /* fil d'huile dorée */
+/* espace client */
+.ntc{background:var(--plum)}
+.acc-auth{max-width:640px;border:1px solid var(--line);border-radius:28px;background:#fff;padding:clamp(22px,4vw,40px);box-shadow:0 40px 80px -60px rgba(110,24,68,.35)}
+.acc-auth h2{font-size:clamp(28px,3vw,38px);margin:0 0 14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:999px;background:var(--sand);margin-bottom:22px}
+.seg button{border:0;background:transparent;min-height:44px;border-radius:999px;font:600 11px Urbanist,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 6px 18px -10px rgba(110,24,68,.4)}
+.acc-msg{display:none;margin:0 0 16px;padding:12px 16px;border-radius:14px;background:#FBE9E7;color:var(--bad);font-size:14px;line-height:1.5}
+.acc-msg.show{display:block}.acc-msg.ok{background:#E6F2EB;color:var(--ok)}
+.acc-fine{display:flex;gap:8px;align-items:center;font-size:12.5px;margin:18px 0 0}.acc-fine .ic{width:16px;height:16px;color:var(--terra)}
+.pw{position:relative}.pw input{padding-right:52px}.pw-t{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--mut);display:grid;place-items:center}.pw-t:hover{color:var(--ink)}
+.pwm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:-8px}.pwm i{height:4px;border-radius:2px;background:var(--line);transition:background .3s}.pwm i.on{background:var(--terra)}.pwm[data-s="4"] i.on{background:var(--ok)}
+.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:14px;line-height:1.55;color:var(--ink2);cursor:pointer}
+.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--terra)}
+.ck-err{display:none;color:var(--bad);font-size:12.5px;margin:-10px 0 0 34px}.ck-err.show{display:block}
+.lnk{border:0;background:none;padding:0;font:inherit;color:var(--terra);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.btn.busy{opacity:.6;pointer-events:none}
+.prefs{display:grid;gap:22px;max-width:820px}
+.prefs section{border:1px solid var(--line);border-radius:24px;background:#fff;padding:clamp(20px,3vw,32px)}
+.prefs h3{font-size:clamp(22px,2vw,28px);margin:0 0 16px}
+.tg{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.tg:first-of-type{border-top:0}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg .sw{position:relative;width:46px;height:28px;border-radius:999px;background:var(--line);transition:background .3s}
+.tg .sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.tg input:checked+.sw{background:var(--terra)}.tg input:checked+.sw::after{transform:translateX(18px)}
+.tg input:focus-visible+.sw{outline:2px solid var(--terra);outline-offset:3px}
+.tg input:disabled+.sw{opacity:.5}
+.tg b,.tg-row b{display:block;font-weight:600;font-size:15px}.tg small,.tg-row small{display:block;color:var(--mut);font-size:13px;line-height:1.5;margin-top:2px}
+.tg-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}.tg-row.wa{align-items:flex-end}.tg-row>div{flex:1;min-width:0}
+.nts{display:grid;gap:10px;max-width:820px}
+.nt{position:relative;display:grid;gap:4px;text-align:left;width:100%;border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px 20px 16px 26px;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .3s,transform .3s}
+.nt:hover{border-color:var(--terra);transform:translateY(-1px)}
+.nt.new::before{content:"";position:absolute;left:11px;top:22px;width:7px;height:7px;border-radius:50%;background:var(--terra)}
+.nt.new b{font-weight:700}
+.nt-c{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.nt span:not(.nt-c){color:var(--ink2);font-size:14px;line-height:1.5}.nt small{color:var(--mut);font-size:12px}
+.clog{list-style:none;padding:0;margin:0;display:grid;gap:8px}.clog li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13.5px;padding:8px 0;border-top:1px solid var(--line)}.clog li:first-child{border-top:0}.clog small{color:var(--mut)}
+.danger{margin-top:24px;padding:18px 20px;border-radius:18px;background:#FDF3F1;border:1px solid #F2D3CC;display:grid;gap:10px}
+.danger-b{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important;justify-self:start}
+.admset{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:10px;align-items:center}
+.admset select,.admset input{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:8px 12px;font:400 14px Urbanist,sans-serif}
+@media(max-width:620px){.admset{grid-template-columns:1fr}}
+.pill.st-annulee{background:#FBE9E7;color:var(--bad)}.pill.st-expediee,.pill.st-preparation{background:var(--terraS);color:var(--terra)}
+.prose h3{font-size:clamp(22px,2vw,28px);margin:32px 0 10px}.prose p{color:var(--ink2);line-height:1.8}
 /* transitions de page */
 .mc-fly{position:fixed;z-index:90;margin:0;background:#fff;pointer-events:none;overflow:hidden;will-change:left,top,width,height}
 .mc-fly>img,.mc-fly>.plate{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:0}
@@ -1024,10 +1075,10 @@ const pic=(p,lazy=true)=>p.img?`<img class="ph" src="${p.img}" alt="${esc(p.name
 
 /* ================= Panier & favoris ================= */
 const subTotal=()=>cart.reduce((s,i)=>s+PM[i.id].price*i.qty,0),cartCount=()=>cart.reduce((s,i)=>s+i.qty,0);
-function saveCart(){S.set('cart',cart);renderCart();badges(true)}
+function saveCart(){S.set('cart',cart);renderCart();badges(true);accCartPush()}
 function add(id,q=1,silent){const p=PM[id];if(!p)return;const it=cart.find(i=>i.id===id);if(it)it.qty=Math.min(99,it.qty+q);else cart.push({id,qty:q});saveCart();if(!silent)toast(`<b>${esc(p.name)}</b> ajouté au panier`,'Voir',()=>open('cart'))}
 function setQty(id,q){const it=cart.find(i=>i.id===id);if(!it)return;it.qty=Math.max(0,Math.min(99,q));if(!it.qty)cart=cart.filter(i=>i!==it);saveCart();if(route.cur==='commande')renderCheckout()}
-function toggleWish(id){const on=wish.includes(id);wish=on?wish.filter(x=>x!==id):[...wish,id];S.set('wish',wish);$$(`[data-wish="${id}"]`).forEach(b=>{b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});badges();toast(on?'Retiré de vos favoris':'Ajouté à vos favoris',on?null:'Voir',()=>location.hash='compte-favoris');if(route.cur==='compte-favoris')renderAccount('favoris')}
+function toggleWish(id){const on=wish.includes(id);wish=on?wish.filter(x=>x!==id):[...wish,id];S.set('wish',wish);accWish(id,!on);$$(`[data-wish="${id}"]`).forEach(b=>{b.classList.toggle('on',!on);b.setAttribute('aria-pressed',!on)});badges();toast(on?'Retiré de vos favoris':'Ajouté à vos favoris',on?null:'Voir',()=>location.hash='compte-favoris');if(route.cur==='compte-favoris')renderAccount('favoris')}
 function badges(bump){const n=cartCount();['#cartCnt','#cartCnt2'].forEach(s=>{const e=$(s);e.textContent=n;e.classList.toggle('has',n>0);if(bump&&n){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}});const w=$('#wishCnt');w.textContent=wish.length;w.classList.toggle('has',wish.length>0)}
 function renderCart(){const b=$('#cartBody'),f=$('#cartFoot');
  if(!cart.length){b.innerHTML=`<div class="empty">${ic('bag')}<h3>Votre panier est vide</h3><p>Découvrez nos collections et composez votre rituel.</p><p style="margin-top:24px"><a class="btn" href="#boutique">Voir la boutique</a></p></div>`;f.innerHTML='';f.hidden=true;return}
@@ -1249,7 +1300,11 @@ function renderCheckout(){if(!$('#sumItems'))return;if(!cart.length){checkoutVie
 function validate(fd){let ok=true;const bad=(k,c)=>{const f=$(`.fld[data-k="${k}"]`);if(f){f.classList.toggle('bad',c);if(c&&ok)f.querySelector('input,select')?.focus()}if(c)ok=false};
  bad('nom',(fd.get('nom')||'').trim().length<2);bad('tel',!PHONE_RE.test(cleanTel(fd.get('tel')||'')));const em=(fd.get('email')||'').trim();bad('email',!!em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em));
  if(co.mode==='abidjan'){bad('commune',!fd.get('commune'));bad('repere',(fd.get('repere')||'').trim().length<3)}if(co.mode==='interieur')bad('ville',(fd.get('ville')||'').trim().length<2);if(co.mode!=='interieur')bad('date',!fd.get('date')||fd.get('date')<today());return ok}
-function submitOrder(e){e.preventDefault();const fd=new FormData(e.target);if(!validate(fd)){toast('Vérifiez les champs signalés');return}
+async function submitOrder(e){e.preventDefault();const fd=new FormData(e.target);if(!validate(fd)){toast('Vérifiez les champs signalés');return}
+ if(ACC.user){const btn=e.target.querySelector('[type=submit]');let o;try{o=await accBusy(btn,()=>accPlaceOrder(fd))}catch(err){toast(esc(accErr(err)));return}
+  orders=[o,...orders.filter(x=>x.no!==o.no)].slice(0,50);S.set('orders',orders);
+  if(fd.get('remember')){profile={...profile,nom:o.client.nom,tel:o.client.tel,email:o.client.email,mode:co.mode,pay:co.pay,commune:co.mode==='abidjan'?fd.get('commune'):profile.commune,repere:o.liv.repere||profile.repere,ville:o.liv.ville||profile.ville};S.set('profile',profile)}
+  cart=[];S.set('cart',cart);renderCart();badges(true);location.hash='suivi-'+o.no;return}
  const d=new Date(),no='MC'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase(),tel=cleanTel(fd.get('tel')),ship=shipFee()||0,sub=subTotal();
  const o={no,at:Date.now(),items:cart.map(i=>({id:i.id,name:PM[i.id].name,vol:PM[i.id].vol,price:PM[i.id].price,qty:i.qty})),sub,ship,total:sub+ship,client:{nom:fd.get('nom').trim(),tel,email:(fd.get('email')||'').trim()},liv:{mode:co.mode,commune:co.mode==='abidjan'?ZONES[+fd.get('commune')][0]:'',repere:(fd.get('repere')||'').trim(),ville:(fd.get('ville')||'').trim(),cie:(fd.get('cie')||'').trim(),date:fd.get('date')||'',creneau:fd.get('creneau')||''},pay:co.pay,note:(fd.get('note')||'').trim(),sent:false};
  orders=[o,...orders].slice(0,50);S.set('orders',orders);
@@ -1259,23 +1314,284 @@ const dfr=s=>{if(!s)return'';const[y,m,dd]=s.split('-').map(Number);return new D
 const modeTxt=o=>{const l=o.liv;return l.mode==='abidjan'?`Livraison à Abidjan — ${l.commune}, ${l.repere}`:l.mode==='interieur'?`Expédition à ${l.ville}${l.cie?' via '+l.cie:''}`:'Retrait en boutique (Riviera Palmeraie)'};
 const payTxt=o=>o.pay==='cash'?(o.liv.mode==='retrait'?'Espèces en boutique':'Espèces à la livraison'):PAY[o.pay][0];
 const orderText=o=>`Bonjour Mercy Cares 🌸\nNouvelle commande n° ${o.no}\n\n${o.items.map(i=>`• ${i.qty} × ${i.name} (${i.vol}) — ${fmt(i.price*i.qty)}`).join('\n')}\n\nSous-total : ${fmt(o.sub)}\nLivraison : ${o.ship?fmt(o.ship):'gratuite'}\nTOTAL : ${fmt(o.total)}\n\nCliente : ${o.client.nom}\nTéléphone : ${fmtTel(o.client.tel)}${o.client.email?'\nE-mail : '+o.client.email:''}\n${modeTxt(o)}${o.liv.date?`\nDate souhaitée : ${dfr(o.liv.date)}${o.liv.mode!=='interieur'&&o.liv.creneau?', '+o.liv.creneau:''}`:''}\nPaiement : ${payTxt(o)}${o.note?'\n\nMessage : '+o.note:''}\n\nMerci de me confirmer la commande.`;
-function trackView(no){const o=orders.find(x=>x.no===no);if(!o){$('#v-dyn').innerHTML=`<div class="wrap vw" style="padding-block:60px 110px"><div class="empty">${ic('search')}<h3>Commande introuvable sur cet appareil</h3><p>Les commandes sont conservées dans le navigateur où elles ont été passées.</p><p style="margin-top:20px"><a class="btn" href="#compte">Mes commandes</a></p></div></div>`;return}
+function trackView(no){let o=orders.find(x=>x.no===no);if(!o&&ACC.user){const r=ACC.sorders.find(x=>x.no===no);if(r)o=accOrderShape(r)}if(!o){$('#v-dyn').innerHTML=`<div class="wrap vw" style="padding-block:60px 110px"><div class="empty">${ic('search')}<h3>Commande introuvable sur cet appareil</h3><p>Les commandes sont conservées dans le navigateur où elles ont été passées.</p><p style="margin-top:20px"><a class="btn" href="#compte">Mes commandes</a></p></div></div>`;return}
  const st=[['Commande préparée',new Date(o.at).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),true],['Récapitulatif envoyé sur WhatsApp',o.sent?'WhatsApp a été ouvert avec votre récapitulatif':'À faire : appuyez sur le bouton ci-dessus',o.sent],['Confirmation par Mercy Cares','Stock, total et numéro de paiement confirmés par l\'équipe',false],[o.liv.mode==='retrait'?'Retrait en boutique':'Livraison',o.liv.date?dfr(o.liv.date):'Date confirmée par l\'équipe',false]];
  $('#v-dyn').innerHTML=`<div class="wrap vw" style="max-width:980px"><div class="vh" style="text-align:center"><svg viewBox="0 0 80 80" width="72" height="72" style="margin:0 auto 18px" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#B95E38" stroke-width="1.2"/><path d="m25 41 10 10 21-22" stroke="#6E1844" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:60;stroke-dashoffset:60;animation:dr 1s .3s var(--e) forwards"/></svg><style>@keyframes dr{to{stroke-dashoffset:0}}</style><span class="eb">Commande n° ${esc(o.no)}</span><h1>${o.sent?'Merci, c\'est <em>presque fini</em>':'Plus qu\'une <em>étape</em>'}</h1><p class="lead" style="margin-inline:auto">${o.sent?'Mercy Cares va vous répondre sur WhatsApp pour confirmer votre commande et le paiement.':'Envoyez votre récapitulatif à Mercy Cares sur WhatsApp : votre commande n\'est enregistrée par la boutique qu\'à réception de ce message.'}</p></div>
  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn w" id="waSend" href="${waLink(orderText(o))}" target="_blank" rel="noopener">${ic('wa')}${o.sent?'Renvoyer sur WhatsApp':'Envoyer ma commande sur WhatsApp'}</a><button class="btn o" data-copy="${esc(o.no)}">${ic('copy')}Copier le récapitulatif</button></div>
  <p class="mut" style="text-align:center;font-size:12.5px;margin:14px 0 44px">WhatsApp ne s'ouvre pas ? Copiez le récapitulatif et envoyez-le au ${CFG.tel1}.</p>
- <div class="co" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><section style="margin:0"><h3>Suivi</h3><ul class="tl">${st.map(([t,s,d])=>`<li class="${d?'done':''}"><span class="dot">${d?ic('check'):''}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`).join('')}</ul></section>
+ <div class="co" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><section style="margin:0" id="trkSteps"><h3>Suivi</h3><ul class="tl">${st.map(([t,s,d])=>`<li class="${d?'done':''}"><span class="dot">${d?ic('check'):''}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span></li>`).join('')}</ul></section>
  <aside class="summ" style="position:relative;top:0"><h3>Détail</h3>${o.items.map(i=>`<div class="line"><span>${i.qty} × ${esc(i.name)}</span><span style="white-space:nowrap">${fmt(i.price*i.qty)}</span></div>`).join('')}<div class="line"><span>Livraison</span><span>${o.ship?fmt(o.ship):'Gratuite'}</span></div><div class="line t"><span>Total</span><b>${fmt(o.total)}</b></div><p class="mut" style="font-size:13.5px;margin-top:12px">${esc(modeTxt(o))}<br>Paiement : ${esc(payTxt(o))}</p></aside></div>
  <p style="text-align:center;margin:20px 0 110px"><a class="ul" href="#boutique">Continuer mes achats ${ic('arrow')}</a></p></div>`;
- $('#waSend').addEventListener('click',()=>{o.sent=true;S.set('orders',orders);setTimeout(()=>{if(route.cur==='suivi-'+o.no)trackView(o.no)},1200)})}
+ if(o.srv)accTimeline(o);
+ $('#waSend').addEventListener('click',()=>{o.sent=true;S.set('orders',orders);if(o.srv&&ACC.user)ACC.sb.rpc('mark_order_sent',{p_no:o.no}).then(()=>{const r=ACC.sorders.find(x=>x.no===o.no);if(r)r.sent_whatsapp=true});setTimeout(()=>{if(route.cur==='suivi-'+o.no)trackView(o.no)},1200)})}
 
 /* ================= Espace client ================= */
-function renderAccount(tab='commandes'){
+function renderAccount(tab){if(ACC.on&&ACC.user)return accRender(tab||'commandes');if(ACC.on&&!ACC.ready)return accRender(tab);renderAccountLocal(['commandes','favoris','profil'].includes(tab)?tab:'commandes',ACC.on?accAuthCard(tab==='inscription'?'inscription':'connexion'):'')}
+function renderAccountLocal(tab='commandes',pre=''){
  const tabs=[['commandes','Commandes ('+orders.length+')'],['favoris','Favoris ('+wish.length+')'],['profil','Profil']];let body='';
  if(tab==='commandes')body=orders.length?orders.map(o=>`<div class="ord"><div class="h"><div><b>Commande ${esc(o.no)}</b><br><small class="mut">${new Date(o.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${o.items.reduce((s,i)=>s+i.qty,0)} article(s) · ${fmt(o.total)}</small></div><span class="pill ${o.sent?'ok':''}">${o.sent?'Envoyée sur WhatsApp':'À envoyer'}</span></div><p class="mut" style="font-size:13.5px;margin:12px 0">${o.items.map(i=>esc(i.qty+' × '+i.name)).join(' · ')}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn o s" href="#suivi-${esc(o.no)}">Voir le suivi</a><button class="btn s" data-reorder="${esc(o.no)}">Commander à nouveau</button></div></div>`).join(''):`<div class="empty">${ic('bag')}<h3>Aucune commande pour l'instant</h3><p>Vos commandes passées sur cet appareil apparaîtront ici.</p><p style="margin-top:20px"><a class="btn" href="#boutique">Découvrir la boutique</a></p></div>`;
  if(tab==='favoris')body=wish.length?`<div class="grid">${wish.map(card).join('')}</div><p style="margin-top:28px"><button class="btn" data-wishall>${ic('bag')}Tout ajouter au panier</button></p>`:`<div class="empty">${ic('heart')}<h3>Aucun favori</h3><p>Touchez le cœur d'un produit pour le retrouver ici.</p></div>`;
  if(tab==='profil'){const pr=profile;body=`<form id="pfForm" class="form" style="max-width:660px" novalidate><div class="fld" data-k="nom"><label for="p-nom">Nom et prénom</label><input id="p-nom" name="nom" value="${esc(pr.nom||'')}"><p class="err">Indiquez votre nom.</p></div><div class="f2"><div class="fld" data-k="tel"><label for="p-tel">Téléphone</label><input id="p-tel" name="tel" type="tel" value="${esc(pr.tel?fmtTel(pr.tel):'')}"><p class="err">Numéro ivoirien à 10 chiffres.</p></div><div class="fld"><label for="p-email">E-mail</label><input id="p-email" name="email" type="email" value="${esc(pr.email||'')}"></div></div><div class="f2"><div class="fld"><label for="p-commune">Commune (Abidjan)</label><select id="p-commune" name="commune"><option value="">—</option>${ZONES.map(([z],i)=>`<option value="${i}" ${pr.commune!==undefined&&pr.commune!==''&&+pr.commune===i?'selected':''}>${esc(z)}</option>`).join('')}</select></div><div class="fld"><label for="p-rep">Point de repère</label><input id="p-rep" name="repere" value="${esc(pr.repere||'')}"></div></div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="submit">Enregistrer</button><button class="btn o" type="button" data-wipe>Effacer mes données de cet appareil</button></div><p class="mut" style="font-size:12.5px">Votre profil préremplit vos commandes. Il est enregistré uniquement dans ce navigateur.</p></form>`}
- $('#v-dyn').innerHTML=`<div class="wrap vw" style="padding-bottom:110px"><div class="vh"><span class="eb">${profile.nom?'Bonjour '+esc(profile.nom.split(' ')[0]):'Bienvenue'}</span><h1>Mon <em>espace</em></h1><p class="lead">Commandes, favoris et coordonnées, enregistrés sur cet appareil.</p></div><div class="tabs" role="tablist" style="margin-bottom:30px">${tabs.map(([k,l])=>`<a class="chip ${k===tab?'on':''}" role="tab" aria-selected="${k===tab}" href="#compte-${k}">${esc(l)}</a>`).join('')}</div>${body}</div>`;reveal()}
+ $('#v-dyn').innerHTML=`<div class="wrap vw" style="padding-bottom:110px"><div class="vh"><span class="eb">${profile.nom?'Bonjour '+esc(profile.nom.split(' ')[0]):'Bienvenue'}</span><h1>Mon <em>espace</em></h1><p class="lead">${pre?'Connectez-vous pour retrouver votre panier, vos commandes et vos favoris sur tous vos appareils.':'Commandes, favoris et coordonnées, enregistrés sur cet appareil.'}</p></div>${pre}${pre?'<h3 style="margin:44px 0 16px">Sur cet appareil, sans compte</h3>':''}<div class="tabs" role="tablist" style="margin-bottom:30px">${tabs.map(([k,l])=>`<a class="chip ${k===tab?'on':''}" role="tab" aria-selected="${k===tab}" href="#compte-${k}">${esc(l)}</a>`).join('')}</div>${body}</div>`;reveal()}
+
+/* ================= Comptes clients (Supabase) =================
+   Actif uniquement si config.js fournit l'adresse et la clé publique du projet Supabase.
+   Sans configuration (par exemple sur la page claude.ai), le site garde son fonctionnement
+   d'origine : panier, favoris et commandes enregistrés dans le navigateur. */
+const MC=window.MC_CONFIG||{};
+const accOk=!!(MC.supabaseUrl&&/^https:\/\/[^\s/]+$/.test(MC.supabaseUrl)&&MC.supabaseAnonKey);
+const ACC={on:false,sb:null,user:null,prof:null,prefs:null,admin:false,notes:[],sorders:[],ready:false,chan:null,recovery:false,consents:[],pushOn:false,adm:null};
+const NCAT={promo:'Promotion',exclusif:'Offre exclusive',nouveaute:'Nouveauté',commande:'Commande',boutique:'La boutique'};
+const OST={nouvelle:'Enregistrée',confirmee:'Confirmée',preparation:'En préparation',expediee:'Expédiée',livree:'Livrée',annulee:'Annulée'};
+const PWD_OK=p=>p.length>=10&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const uid=()=>ACC.user&&ACC.user.id;
+
+function accErr(e){const m=String(e&&(e.message||e.error_description||e)||'');
+ if(/Invalid login credentials/i.test(m))return 'E-mail ou mot de passe incorrect.';
+ if(/Email not confirmed/i.test(m))return 'Confirmez d\'abord votre adresse e-mail grâce au lien reçu.';
+ if(/already registered|already been registered|User already exists/i.test(m))return 'Un compte existe déjà avec cette adresse e-mail.';
+ if(/rate limit|too many|security purposes/i.test(m))return 'Trop de tentatives. Patientez quelques minutes avant de réessayer.';
+ if(/Password should|weak password|pwned/i.test(m))return 'Mot de passe trop faible : 10 caractères minimum, avec des lettres et des chiffres.';
+ if(/same.*password|different from the old/i.test(m))return 'Choisissez un mot de passe différent de l\'ancien.';
+ if(/reauthentication|nonce/i.test(m))return 'Pour votre sécurité, reconnectez-vous puis recommencez.';
+ if(/JWT|session.*(missing|expired)|not authenticated|Connexion requise/i.test(m))return 'Votre session a expiré. Reconnectez-vous.';
+ if(/Failed to fetch|NetworkError|network|Load failed/i.test(m))return 'Connexion impossible. Vérifiez votre réseau puis réessayez.';
+ if(/check constraint|invalid input|violates/i.test(m))return 'Une information saisie n\'est pas valide.';
+ if(/permission denied|Accès refusé|row-level security/i.test(m))return 'Action non autorisée.';
+ return m.length&&m.length<160?m:'Une erreur est survenue. Réessayez.'}
+
+/* ---------- Démarrage ---------- */
+function accBoot(){if(!accOk)return;
+ const s=document.createElement('script');s.src='vendor/supabase.js';s.async=true;
+ s.onload=async()=>{try{
+   ACC.sb=window.supabase.createClient(MC.supabaseUrl,MC.supabaseAnonKey,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'mc_auth'}});
+   ACC.on=true;
+   ACC.sb.auth.onAuthStateChange((ev,ses)=>{setTimeout(()=>accSession(ev,ses),0)});
+   const {data,error}=await ACC.sb.auth.getSession();
+   if(/[?&](code|error)=/.test(location.search)){
+    if(error||/[?&]error=/.test(location.search))toast('Lien de confirmation expiré ou déjà utilisé. Connectez-vous avec votre e-mail et votre mot de passe.');
+    history.replaceState(null,'',location.pathname+location.hash)}
+   await accSession('INITIAL',data&&data.session);
+  }catch(e){console.warn('Comptes indisponibles',e);ACC.on=false;accRefresh()}};
+ s.onerror=()=>{ACC.on=false};document.head.append(s)}
+
+async function accSession(ev,ses){
+ if(ev==='PASSWORD_RECOVERY'){ACC.recovery=true;location.hash='nouveau-mot-de-passe'}
+ const u=ses&&ses.user||null;
+ if(u&&(!ACC.user||ACC.user.id!==u.id)){ACC.user=u;try{await accLoad()}catch(e){toast(esc(accErr(e)))}}
+ else if(u)ACC.user=u;
+ else if(!u&&ACC.user)accClear();
+ ACC.ready=true;accBadge();accRefresh()}
+
+function accRefresh(){const h=route.cur||'';if(/^(compte|suivi-|nouveau-mot-de-passe|desabonnement-)/.test(h))route()}
+
+/* ---------- Chargement et synchronisation ---------- */
+async function accLoad(){const sb=ACC.sb,id=uid();
+ const [pr,pf,ad,fv,ct,od,nt]=await Promise.all([
+  sb.from('profiles').select('*').eq('id',id).maybeSingle(),
+  sb.from('notification_prefs').select('*').eq('user_id',id).maybeSingle(),
+  sb.rpc('is_admin'),
+  sb.from('favorites').select('product_id'),
+  sb.from('carts').select('items').eq('user_id',id).maybeSingle(),
+  sb.from('orders').select('*').eq('user_id',id).order('created_at',{ascending:false}).limit(50),
+  sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60)]);
+ for(const r of [pr,pf,fv,ct,od,nt])if(r.error)throw r.error;
+ ACC.prof=pr.data||{};ACC.prefs=pf.data||{};ACC.admin=!!ad.data;ACC.sorders=od.data||[];ACC.notes=nt.data||[];
+ // Panier : fusion du panier de cet appareil et du panier en ligne.
+ const srv=(ct.data&&ct.data.items||[]).filter(i=>PM[i.id]),m=new Map(srv.map(i=>[i.id,i.qty]));
+ cart.forEach(i=>m.set(i.id,Math.min(99,(m.get(i.id)||0)+i.qty)));
+ const merged=[...m].map(([id,qty])=>({id,qty}));const changed=JSON.stringify(merged)!==JSON.stringify(srv);
+ cart=merged;S.set('cart',cart);renderCart();badges();if(changed)accCartPush();
+ // Favoris : union des deux listes.
+ const sw=(fv.data||[]).map(r=>r.product_id).filter(id=>PM[id]),miss=wish.filter(x=>!sw.includes(x));
+ wish=[...new Set([...sw,...wish])];S.set('wish',wish);badges();
+ if(miss.length)sb.from('favorites').upsert(miss.map(p=>({user_id:id,product_id:p})),{onConflict:'user_id,product_id',ignoreDuplicates:true}).then(({error})=>{if(error)console.warn(error)});
+ // Profil : préremplit la commande.
+ const p=ACC.prof;profile={...profile,...(p.full_name?{nom:p.full_name}:{}),...(p.phone?{tel:p.phone}:{}),...(p.commune!=null?{commune:String(p.commune)}:{}),...(p.landmark?{repere:p.landmark}:{}),...(p.city?{ville:p.city}:{}),email:ACC.user.email};S.set('profile',profile);
+ // Notifications en temps réel.
+ if(ACC.chan)sb.removeChannel(ACC.chan);
+ ACC.chan=sb.channel('mc-notes-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:'user_id=eq.'+id},pl=>{const n=pl.new;if(ACC.notes.some(x=>x.id===n.id))return;ACC.notes.unshift(n);accBadge();
+  if(ACC.prefs.ch_inapp!==false)toast(`<b>${esc(n.title)}</b>`,'Voir',()=>accOpenNote(n.id));if(route.cur==='compte-notifications')renderAccount('notifications');
+  if(n.category==='commande')accReloadOrders()}).subscribe();
+ try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration('sw.js');const sub=reg&&await reg.pushManager.getSubscription();ACC.pushOn=!!sub}catch(e){ACC.pushOn=false}}
+
+async function accReloadOrders(){if(!uid())return;const {data}=await ACC.sb.from('orders').select('*').eq('user_id',uid()).order('created_at',{ascending:false}).limit(50);if(data)ACC.sorders=data;if(/^(compte|compte-commandes|suivi-)/.test(route.cur))route()}
+
+function accClear(){if(ACC.chan&&ACC.sb)ACC.sb.removeChannel(ACC.chan);
+ Object.assign(ACC,{user:null,prof:null,prefs:null,admin:false,notes:[],sorders:[],chan:null,consents:[],adm:null,pushOn:false});
+ // Appareil partagé : les données personnelles ne restent pas après la déconnexion.
+ cart=[];wish=[];profile={};orders=[];['cart','wish','profile','orders'].forEach(k=>S.set(k,k==='profile'?{}:[]));renderCart();badges();accBadge()}
+
+let accCartT=0;
+function accCartPush(){if(!uid())return;clearTimeout(accCartT);accCartT=setTimeout(async()=>{const {error}=await ACC.sb.rpc('save_cart',{p_items:cart.map(i=>({id:i.id,qty:i.qty}))});if(error)console.warn('Panier non synchronisé',error.message)},500)}
+function accWish(id,on){if(!uid())return;const q=on?ACC.sb.from('favorites').upsert({user_id:uid(),product_id:id},{onConflict:'user_id,product_id',ignoreDuplicates:true}):ACC.sb.from('favorites').delete().eq('user_id',uid()).eq('product_id',id);q.then(({error})=>{if(error)toast(esc(accErr(error)))})}
+
+function accBadge(){const n=ACC.user?ACC.notes.filter(x=>!x.read_at).length:0;$$('.ntc').forEach(e=>{e.textContent=n>9?'9+':n;e.classList.toggle('has',n>0)})}
+
+/* ---------- Commandes en ligne ---------- */
+const zoneName=i=>i!=null&&ZONES[i]?ZONES[i][0]:'';
+function accOrderShape(r){return{no:r.no,at:Date.parse(r.created_at),items:r.items,sub:r.subtotal,ship:r.shipping,total:r.total,client:{nom:r.client_name,tel:r.client_phone,email:r.client_email||''},liv:{mode:r.mode,commune:zoneName(r.zone_id),repere:r.landmark||'',ville:r.city||'',cie:r.carrier||'',date:r.wish_date||'',creneau:r.slot||''},pay:r.pay,note:r.note||'',sent:r.sent_whatsapp,srv:true,id:r.id,status:r.status}}
+async function accPlaceOrder(fd){const c=fd.get('commune');
+ const {data,error}=await ACC.sb.rpc('place_order',{p_items:cart.map(i=>({id:i.id,qty:i.qty})),p_mode:co.mode,p_zone:co.mode==='abidjan'&&c!==''&&c!=null?+c:null,p_landmark:(fd.get('repere')||'').trim(),p_city:(fd.get('ville')||'').trim(),p_carrier:(fd.get('cie')||'').trim(),p_date:co.mode!=='interieur'?fd.get('date')||null:null,p_slot:fd.get('creneau')||null,p_pay:co.pay,p_name:(fd.get('nom')||'').trim(),p_phone:cleanTel(fd.get('tel')||''),p_email:(fd.get('email')||'').trim()||null,p_note:(fd.get('note')||'').trim()||null});
+ if(error)throw error;const r=Array.isArray(data)?data[0]:data;ACC.sorders.unshift(r);return accOrderShape(r)}
+async function accTimeline(o){if(!o.srv||!uid())return;const box=$('#trkSteps');if(!box)return;
+ const {data:r}=await ACC.sb.from('orders').select('status,sent_whatsapp,created_at,id').eq('no',o.no).maybeSingle();if(!r)return;
+ const {data:ev}=await ACC.sb.from('order_events').select('*').eq('order_id',r.id).order('created_at');const at=s=>(ev||[]).filter(e=>e.status===s).pop();
+ const seq=['nouvelle','confirmee','preparation',...(o.liv.mode==='retrait'?[]:['expediee']),'livree'],cur=seq.indexOf(r.status),dt=d=>new Date(d).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+ const lbl={nouvelle:'Commande enregistrée',confirmee:'Confirmée par Mercy Cares',preparation:'En préparation',expediee:o.liv.mode==='interieur'?'Remise au transporteur':'En livraison',livree:o.liv.mode==='retrait'?'Retirée en boutique':'Livrée'};
+ let items=seq.map((s,i)=>{const e=at(s),done=r.status!=='annulee'&&i<=cur;return `<li class="${done?'done':''}"><span class="dot">${done?ic('check'):''}</span><span><b>${esc(lbl[s])}</b><small>${e?esc(dt(e.created_at))+(e.note?' · '+esc(e.note):''):s==='nouvelle'?'':'À venir'}</small></span></li>`});
+ if(r.status==='annulee'){const e=at('annulee');items=[items[0],`<li class="done"><span class="dot">${ic('x')}</span><span><b>Commande annulée</b><small>${e?esc(dt(e.created_at))+(e.note?' · '+esc(e.note):''):''}</small></span></li>`]}
+ box.innerHTML=`<h3>Suivi en direct</h3><ul class="tl">${items.join('')}</ul>`}
+
+/* ---------- Vues ---------- */
+const accHead=(t,l)=>`<div class="vh"><span class="eb">${t}</span><h1>Mon <em>espace</em></h1>${l?`<p class="lead">${l}</p>`:''}</div>`;
+function accAuthCard(mode='connexion'){const m=mode==='inscription'||mode==='oubli'?mode:'connexion';
+ const seg=`<div class="seg" role="tablist"><button type="button" role="tab" class="${m==='connexion'?'on':''}" data-accmode="connexion" aria-selected="${m==='connexion'}">Se connecter</button><button type="button" role="tab" class="${m==='inscription'?'on':''}" data-accmode="inscription" aria-selected="${m==='inscription'}">Créer un compte</button></div>`;
+ const pw=(id,lbl,ac)=>`<div class="fld" data-k="${id}"><label for="a-${id}">${lbl}</label><div class="pw"><input id="a-${id}" name="${id}" type="password" autocomplete="${ac}" required minlength="10" maxlength="72"><button type="button" class="pw-t" data-pwt="a-${id}" aria-label="Afficher le mot de passe">${ic('eye')}</button></div><p class="err">10 caractères minimum, avec des lettres et des chiffres.</p></div>`;
+ let f='';
+ if(m==='connexion')f=`<form id="accLogin" class="form" novalidate><div class="fld" data-k="email"><label for="a-email">E-mail</label><input id="a-email" name="email" type="email" autocomplete="email" required><p class="err">Adresse e-mail invalide.</p></div>${pw('password','Mot de passe','current-password')}<button class="btn" type="submit">Se connecter</button><p class="mut" style="font-size:13px;margin:0"><button type="button" class="lnk" data-accmode="oubli">Mot de passe oublié ?</button></p></form>`;
+ if(m==='inscription')f=`<form id="accSignup" class="form" novalidate><div class="f2"><div class="fld" data-k="full_name"><label for="a-name">Nom et prénom</label><input id="a-name" name="full_name" autocomplete="name" required maxlength="80"><p class="err">Indiquez votre nom (2 caractères minimum).</p></div><div class="fld" data-k="phone"><label for="a-phone">Téléphone <span class="mut">(facultatif)</span></label><input id="a-phone" name="phone" type="tel" autocomplete="tel" placeholder="07 00 00 00 00"><p class="err">Numéro ivoirien à 10 chiffres.</p></div></div><div class="fld" data-k="email"><label for="a-email">E-mail</label><input id="a-email" name="email" type="email" autocomplete="email" required><p class="err">Adresse e-mail invalide.</p></div><div class="f2">${pw('password','Mot de passe','new-password')}<div class="fld" data-k="password2"><label for="a-password2">Confirmer le mot de passe</label><input id="a-password2" name="password2" type="password" autocomplete="new-password" required maxlength="72"><p class="err">Les deux mots de passe ne correspondent pas.</p></div></div><div class="pwm" id="pwMeter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <label class="ck"><input type="checkbox" name="marketing" value="1"><span>Je souhaite recevoir les promotions, offres exclusives, nouveautés et communications de Mercy Cares. <span class="mut">Facultatif, modifiable à tout moment.</span></span></label>
+  <label class="ck" data-k="cgu"><input type="checkbox" name="cgu" value="1" required><span>J'ai lu la <a href="#confidentialite" target="_blank" rel="noopener">politique de confidentialité</a> et j'accepte que mes données servent à gérer mon compte et mes commandes.</span></label><p class="err ck-err">Cette case est nécessaire pour créer un compte.</p>
+  <button class="btn" type="submit">Créer mon compte</button></form>`;
+ if(m==='oubli')f=`<form id="accForgot" class="form" novalidate><p class="mut" style="margin:0">Indiquez l'adresse e-mail de votre compte : vous recevrez un lien pour choisir un nouveau mot de passe.</p><div class="fld" data-k="email"><label for="a-email">E-mail</label><input id="a-email" name="email" type="email" autocomplete="email" required><p class="err">Adresse e-mail invalide.</p></div><button class="btn" type="submit">Recevoir le lien</button><p class="mut" style="font-size:13px;margin:0"><button type="button" class="lnk" data-accmode="connexion">Retour à la connexion</button></p></form>`;
+ return `<section class="acc-auth" id="accAuth">${m==='oubli'?'<h2>Mot de passe oublié</h2>':seg}<p class="acc-msg" id="accMsg" role="status" aria-live="polite"></p>${f}<p class="mut acc-fine">${ic('lock')}Mot de passe chiffré, connexion sécurisée. Vous pouvez aussi commander sans compte.</p></section>`}
+
+function accRender(tab){const v=$('#v-dyn');
+ if(!ACC.ready){v.innerHTML=`<div class="wrap vw" style="padding-bottom:110px">${accHead('Mon espace','')}<p class="mut">Connexion à votre espace…</p></div>`;return}
+ const u=ACC.user,p=ACC.prof||{},unread=ACC.notes.filter(x=>!x.read_at).length;
+ const tabs=[['commandes',`Commandes (${ACC.sorders.length})`],['notifications',`Notifications${unread?' ('+unread+')':''}`],['favoris',`Favoris (${wish.length})`],['preferences','Préférences'],['securite','Profil et sécurité'],...(ACC.admin?[['admin','Administration']]:[])];
+ if(!tabs.some(t=>t[0]===tab))tab='commandes';
+ let body='';
+ if(tab==='commandes'){const local=orders.filter(o=>!o.srv&&!ACC.sorders.some(s=>s.no===o.no));
+  body=(ACC.sorders.length?ACC.sorders.map(r=>{const o=accOrderShape(r);return `<div class="ord"><div class="h"><div><b>Commande ${esc(o.no)}</b><br><small class="mut">${new Date(o.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${o.items.reduce((s,i)=>s+i.qty,0)} article(s) · ${fmt(o.total)}</small></div><span class="pill ${r.status==='livree'||r.status==='confirmee'?'ok':''} st-${esc(r.status)}">${esc(OST[r.status]||r.status)}</span></div><p class="mut" style="font-size:13.5px;margin:12px 0">${o.items.map(i=>esc(i.qty+' × '+i.name)).join(' · ')}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn o s" href="#suivi-${esc(o.no)}">Voir le suivi</a><button class="btn s" data-sreorder="${esc(o.no)}">Commander à nouveau</button></div></div>`}).join(''):`<div class="empty">${ic('bag')}<h3>Aucune commande en ligne</h3><p>Vos prochaines commandes passées en étant connectée apparaîtront ici, sur tous vos appareils.</p><p style="margin-top:20px"><a class="btn" href="#boutique">Découvrir la boutique</a></p></div>`)
+  +(local.length?`<h3 style="margin:34px 0 14px">Passées sans compte sur cet appareil</h3>`+local.map(o=>`<div class="ord"><div class="h"><div><b>Commande ${esc(o.no)}</b><br><small class="mut">${new Date(o.at).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})} · ${fmt(o.total)}</small></div><span class="pill">${o.sent?'Envoyée sur WhatsApp':'À envoyer'}</span></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn o s" href="#suivi-${esc(o.no)}">Voir le suivi</a></div></div>`).join(''):'')}
+ if(tab==='notifications')body=ACC.notes.length?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;max-width:820px"><p class="mut" style="margin:0">${unread?unread+' non lue'+(unread>1?'s':''):'Tout est lu'}</p>${unread?'<button class="btn o s" data-noteall>Tout marquer comme lu</button>':''}</div><div class="nts">${ACC.notes.map(n=>`<button type="button" class="nt ${n.read_at?'':'new'}" data-note="${n.id}"><span class="nt-c">${esc(NCAT[n.category]||'')}</span><b>${esc(n.title)}</b>${n.body?`<span>${esc(n.body)}</span>`:''}<small>${esc(new Date(n.created_at).toLocaleString('fr-FR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))}</small></button>`).join('')}</div>`:`<div class="empty">${ic('bell')}<h3>Aucune notification</h3><p>Le suivi de vos commandes et les communications que vous avez acceptées arriveront ici.</p></div>`;
+ if(tab==='favoris')body=wish.length?`<div class="grid">${wish.map(card).join('')}</div><p style="margin-top:28px"><button class="btn" data-wishall>${ic('bag')}Tout ajouter au panier</button></p>`:`<div class="empty">${ic('heart')}<h3>Aucun favori</h3><p>Touchez le cœur d'un produit : il sera enregistré dans votre compte.</p></div>`;
+ if(tab==='preferences'){const f=ACC.prefs||{},tg=(k,t,d,dis)=>`<label class="tg"><input type="checkbox" data-pref="${k}" ${f[k]?'checked':''} ${dis?'disabled':''}><span class="sw" aria-hidden="true"></span><span><b>${t}</b><small>${d}</small></span></label>`;
+  const pushOk='serviceWorker' in navigator&&'PushManager' in window&&!!MC.vapidPublicKey;
+  body=`<div class="prefs"><section><h3>Ce que vous recevez</h3>${tg('orders','Suivi de mes commandes','Confirmation, préparation, livraison.')}${tg('promos','Promotions','Remises et ventes spéciales.')}${tg('exclusives','Offres exclusives','Avantages réservés aux clientes inscrites.')}${tg('news','Nouveautés','Nouveaux soins et nouvelles gammes.')}${tg('shop','Communications de la boutique','Horaires, événements, informations pratiques.')}</section>
+  <section><h3>Où vous les recevez</h3>${tg('ch_inapp','Dans mon espace','Centre de notifications du site.')}
+   <div class="tg-row"><div><b>Notifications sur cet appareil</b><small>${pushOk?(ACC.pushOn?'Activées sur cet appareil.':'Alertes du navigateur, même site fermé.'):'Indisponible sur ce navigateur. Sur iPhone, ajoutez d\'abord le site à l\'écran d\'accueil (Partager → Sur l\'écran d\'accueil).'}</small></div>${pushOk?`<button class="btn ${ACC.pushOn?'o ':''}s" data-push="${ACC.pushOn?'off':'on'}">${ACC.pushOn?'Désactiver':'Activer'}</button>`:''}</div>
+   <form id="accWa" class="tg-row wa" novalidate><div><b>WhatsApp</b><small>Messages de Mercy Cares sur WhatsApp. Répondez STOP à tout moment pour arrêter.</small><div class="fld" data-k="wa" style="margin-top:10px"><input name="wa" type="tel" inputmode="tel" placeholder="07 00 00 00 00" value="${esc(f.whatsapp_phone?fmtTel(f.whatsapp_phone):'')}" aria-label="Numéro WhatsApp"><p class="err">Numéro ivoirien à 10 chiffres.</p></div></div><button class="btn ${f.ch_whatsapp?'o ':''}s" type="submit" name="act" value="${f.ch_whatsapp?'off':'on'}">${f.ch_whatsapp?'Désactiver':'Activer'}</button></form></section>
+  <section><h3>Historique de vos choix</h3><div id="consentLog"><p class="mut">Chargement…</p></div><p class="mut" style="font-size:12.5px;margin-top:14px">Chaque modification est enregistrée avec sa date. Votre lien de désabonnement personnel : <a href="#desabonnement-${esc(f.unsub_token||'')}">se désabonner de toutes les communications</a>.</p></section></div>`;
+  setTimeout(accConsents,0)}
+ if(tab==='securite')body=`<div class="prefs"><section><h3>Mes informations</h3><form id="accProfile" class="form" novalidate><div class="f2"><div class="fld" data-k="full_name"><label for="s-name">Nom et prénom</label><input id="s-name" name="full_name" maxlength="80" value="${esc(p.full_name||'')}" autocomplete="name"><p class="err">2 caractères minimum.</p></div><div class="fld" data-k="phone"><label for="s-phone">Téléphone</label><input id="s-phone" name="phone" type="tel" value="${esc(p.phone?fmtTel(p.phone):'')}" autocomplete="tel"><p class="err">Numéro ivoirien à 10 chiffres.</p></div></div><div class="f2"><div class="fld"><label for="s-commune">Commune (Abidjan)</label><select id="s-commune" name="commune"><option value="">—</option>${ZONES.map(([z],i)=>`<option value="${i}" ${p.commune===i?'selected':''}>${esc(z)}</option>`).join('')}</select></div><div class="fld" data-k="landmark"><label for="s-rep">Point de repère</label><input id="s-rep" name="landmark" maxlength="200" value="${esc(p.landmark||'')}"></div></div><div class="fld" data-k="city"><label for="s-city">Ville (hors Abidjan)</label><input id="s-city" name="city" maxlength="80" value="${esc(p.city||'')}"></div><p class="mut" style="font-size:13px;margin:0">E-mail du compte : <b>${esc(u.email||'')}</b></p><div><button class="btn" type="submit">Enregistrer</button></div></form></section>
+  <section><h3>Mot de passe</h3><form id="accPwd" class="form" novalidate><div class="f2"><div class="fld" data-k="password"><label for="s-pw">Nouveau mot de passe</label><input id="s-pw" name="password" type="password" autocomplete="new-password" maxlength="72"><p class="err">10 caractères minimum, avec des lettres et des chiffres.</p></div><div class="fld" data-k="password2"><label for="s-pw2">Confirmer</label><input id="s-pw2" name="password2" type="password" autocomplete="new-password" maxlength="72"><p class="err">Les deux mots de passe ne correspondent pas.</p></div></div><div><button class="btn o" type="submit">Changer le mot de passe</button></div></form></section>
+  <section><h3>Mes données</h3><p class="mut">Téléchargez tout ce que Mercy Cares conserve sur vous, ou supprimez définitivement votre compte.</p><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px"><button class="btn o s" data-accexport>${ic('download')}Télécharger mes données</button><button class="btn o s" data-accout>Me déconnecter</button></div>
+   <div class="danger"><b>Supprimer mon compte</b><p class="mut">Profil, préférences, favoris, panier, notifications et historique de commandes seront effacés. Cette action est définitive.</p><div class="fld"><label for="s-del">Tapez SUPPRIMER pour confirmer</label><input id="s-del" autocomplete="off"></div><button class="btn s danger-b" data-accdel>Supprimer définitivement</button></div></section></div>`;
+ if(tab==='admin')body=accAdminView();
+ v.innerHTML=`<div class="wrap vw" style="padding-bottom:110px">${accHead(p.full_name?'Bonjour '+esc(p.full_name.split(' ')[0]):'Bienvenue',`Connectée avec ${esc(u.email||'')} · <button class="lnk" data-accout>Se déconnecter</button>`)}<div class="tabs" role="tablist" style="margin-bottom:30px">${tabs.map(([k,l])=>`<a class="chip ${k===tab?'on':''}" role="tab" aria-selected="${k===tab}" href="#compte-${k}">${esc(l)}</a>`).join('')}</div>${body}</div>`;
+ if(tab==='admin')accAdminLoad();reveal()}
+
+async function accConsents(){const box=$('#consentLog');if(!box||!uid())return;
+ const {data,error}=await ACC.sb.from('consent_log').select('field,value,source,created_at').order('created_at',{ascending:false}).limit(12);
+ if(error){box.innerHTML=`<p class="mut">${esc(accErr(error))}</p>`;return}
+ const F={marketing:'Communications marketing',promos:'Promotions',exclusives:'Offres exclusives',news:'Nouveautés',orders:'Suivi de commande',shop:'Communications de la boutique',ch_inapp:'Notifications dans l\'espace',ch_push:'Notifications de l\'appareil',ch_whatsapp:'WhatsApp'},SRC={inscription:'à l\'inscription',espace:'depuis votre espace',lien:'par lien de désabonnement',whatsapp:'par réponse STOP',admin:'par la boutique'};
+ box.innerHTML=`<ul class="clog">${(data||[]).map(r=>`<li><span>${esc(F[r.field]||r.field)} : <b>${r.value?'accepté':'refusé'}</b> ${esc(SRC[r.source]||'')}</span><small>${esc(new Date(r.created_at).toLocaleString('fr-FR',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}))}</small></li>`).join('')}</ul>`}
+
+async function accOpenNote(id){const n=ACC.notes.find(x=>x.id===id);if(!n)return;
+ if(!n.read_at){n.read_at=new Date().toISOString();accBadge();ACC.sb.from('notifications').update({read_at:n.read_at}).eq('id',id).then(({error})=>{if(error)console.warn(error)})}
+ if(n.link&&/^#[A-Za-z0-9-]*$/.test(n.link))location.hash=n.link.slice(1);else if(route.cur==='compte-notifications')renderAccount('notifications')}
+
+async function accPrefSave(patch){const prev={...ACC.prefs};Object.assign(ACC.prefs,patch);
+ const {data,error}=await ACC.sb.from('notification_prefs').update(patch).eq('user_id',uid()).select().maybeSingle();
+ if(error){ACC.prefs=prev;toast(esc(accErr(error)));renderAccount('preferences');return false}
+ ACC.prefs=data||ACC.prefs;toast('Préférences enregistrées');if(route.cur==='compte-preferences')renderAccount('preferences');return true}
+
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function accPush(on){try{
+ const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+ if(on){const perm=await Notification.requestPermission();if(perm!=='granted'){toast('Autorisation refusée. Vous pouvez la réactiver dans les réglages du navigateur.');return}
+  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(MC.vapidPublicKey)}),j=sub.toJSON();
+  const {error}=await ACC.sb.rpc('register_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});if(error)throw error;
+  ACC.pushOn=true;if(!ACC.prefs.ch_push)await accPrefSave({ch_push:true});else{toast('Notifications activées sur cet appareil');renderAccount('preferences')}}
+ else{const sub=await reg.pushManager.getSubscription();if(sub){await ACC.sb.from('push_subscriptions').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}ACC.pushOn=false;
+  const {count}=await ACC.sb.from('push_subscriptions').select('id',{count:'exact',head:true});if(!count&&ACC.prefs.ch_push)await accPrefSave({ch_push:false});else{toast('Notifications désactivées sur cet appareil');renderAccount('preferences')}}
+}catch(e){toast(esc(accErr(e)))}}
+
+async function accSignOut(){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration('sw.js'),sub=reg&&await reg.pushManager.getSubscription();
+  if(sub&&uid()){await ACC.sb.from('push_subscriptions').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}
+ await ACC.sb.auth.signOut();accClear();toast('Vous êtes déconnectée');location.hash='compte'}
+
+async function accExport(){const sb=ACC.sb,q=t=>sb.from(t).select('*');
+ const [pr,pf,cl,od,ev,fv,ct,nt]=await Promise.all([q('profiles').eq('id',uid()),q('notification_prefs'),q('consent_log'),q('orders').eq('user_id',uid()),q('order_events'),q('favorites'),q('carts'),q('notifications')]);
+ const out={exporte_le:new Date().toISOString(),compte:{id:uid(),email:ACC.user.email,cree_le:ACC.user.created_at},profil:pr.data,preferences:pf.data,consentements:cl.data,commandes:od.data,suivi:ev.data,favoris:fv.data,panier:ct.data,notifications:nt.data};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='mercy-cares-mes-donnees.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ---------- Administration ---------- */
+function accAdminView(){return `<div class="prefs"><section><h3>Envoyer une communication</h3><form id="accBroadcast" class="form" novalidate><div class="f2"><div class="fld"><label for="b-cat">Catégorie</label><select id="b-cat" name="category"><option value="promo">Promotion</option><option value="exclusif">Offre exclusive</option><option value="nouveaute">Nouveauté</option><option value="boutique">Communication de la boutique</option></select></div><div class="fld"><label for="b-link">Page ouverte au clic</label><select id="b-link" name="link"><option value="">Aucune</option><option value="#boutique">Boutique</option>${Object.keys(G).map(k=>`<option value="#gamme-${k}">Gamme ${esc(G[k].name)}</option>`).join('')}<option value="#diagnostic">Diagnostic éclat</option><option value="#contact">Contact</option></select></div></div><div class="fld" data-k="title"><label for="b-title">Titre</label><input id="b-title" name="title" maxlength="120" required><p class="err">2 à 120 caractères.</p></div><div class="fld" data-k="body"><label for="b-body">Message</label><textarea id="b-body" name="body" rows="3" maxlength="1000"></textarea></div><p class="mut" id="bAud" style="margin:0">Calcul de l'audience…</p><div><button class="btn" type="submit">Envoyer aux clientes consentantes</button></div></form></section>
+ <section><h3>Commandes</h3><div class="tabs" style="margin-bottom:16px">${['','nouvelle','confirmee','preparation','expediee','livree','annulee'].map(s=>`<button class="chip ${(ACC.adm&&ACC.adm.f||'')===s?'on':''}" data-admf="${s}">${s?esc(OST[s]):'Toutes'}</button>`).join('')}</div><div id="admOrders"><p class="mut">Chargement…</p></div></section></div>`}
+async function accAdminLoad(){if(!ACC.admin)return;ACC.adm=ACC.adm||{f:''};
+ accAudience();
+ let q=ACC.sb.from('orders').select('*').order('created_at',{ascending:false}).limit(60);if(ACC.adm.f)q=q.eq('status',ACC.adm.f);
+ const {data,error}=await q,box=$('#admOrders');if(!box)return;if(error){box.innerHTML=`<p class="mut">${esc(accErr(error))}</p>`;return}
+ box.innerHTML=(data||[]).length?data.map(r=>{const o=accOrderShape(r);return `<div class="ord adm"><div class="h"><div><b>${esc(o.no)}</b> · ${fmt(o.total)}<br><small class="mut">${esc(new Date(o.at).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))} · ${esc(o.client.nom)} · <a href="tel:${esc(o.client.tel)}">${esc(fmtTel(o.client.tel))}</a>${o.sent?' · récapitulatif envoyé':''}</small></div><span class="pill st-${esc(r.status)}">${esc(OST[r.status])}</span></div><p class="mut" style="font-size:13px;margin:10px 0">${o.items.map(i=>esc(i.qty+' × '+i.name)).join(' · ')}<br>${esc(modeTxt(o))} · ${esc(payTxt(o))}</p><form class="admset" data-adset="${esc(r.id)}"><select name="status" aria-label="Nouveau statut">${Object.entries(OST).map(([k,l])=>`<option value="${k}" ${k===r.status?'selected':''}>${esc(l)}</option>`).join('')}</select><input name="note" maxlength="500" placeholder="Message à la cliente (facultatif)" aria-label="Message à la cliente"><button class="btn s" type="submit">Mettre à jour</button></form></div>`}).join(''):'<p class="mut">Aucune commande.</p>'}
+async function accAudience(){const el=$('#bAud'),c=$('#b-cat');if(!el||!c)return;const {data,error}=await ACC.sb.rpc('admin_audience',{p_category:c.value});el.textContent=error?accErr(error):`${data} cliente${data>1?'s':''} ${data>1?'ont':'a'} accepté cette catégorie.`}
+
+/* ---------- Pages publiques liées au compte ---------- */
+function accNewPwdView(){$('#v-dyn').innerHTML=`<div class="wrap vw" style="max-width:640px;padding-bottom:110px"><div class="vh"><span class="eb">Sécurité</span><h1>Nouveau <em>mot de passe</em></h1></div>${ACC.user?`<form id="accNewPwd" class="form" novalidate><p class="acc-msg" id="accMsg" role="status" aria-live="polite"></p><div class="fld" data-k="password"><label for="n-pw">Nouveau mot de passe</label><input id="n-pw" name="password" type="password" autocomplete="new-password" maxlength="72"><p class="err">10 caractères minimum, avec des lettres et des chiffres.</p></div><div class="fld" data-k="password2"><label for="n-pw2">Confirmer</label><input id="n-pw2" name="password2" type="password" autocomplete="new-password" maxlength="72"><p class="err">Les deux mots de passe ne correspondent pas.</p></div><div><button class="btn" type="submit">Enregistrer</button></div></form>`:`<p class="mut">${ACC.on&&!ACC.ready?'Vérification du lien…':'Ce lien n\'est plus valide. Demandez un nouveau lien depuis « Mot de passe oublié ».'}</p><p style="margin-top:20px"><a class="btn" href="#compte">Mon espace</a></p>`}</div>`}
+function accUnsubView(tok){$('#v-dyn').innerHTML=`<div class="wrap vw" style="max-width:680px;padding-bottom:110px"><div class="vh"><span class="eb">Communications</span><h1>Se <em>désabonner</em></h1><p class="lead">Vous ne recevrez plus de promotions, d'offres exclusives, de nouveautés ni de communications de la boutique, ni de messages WhatsApp. Le suivi de vos commandes reste actif.</p></div>${ACC.on?`<button class="btn" data-unsub="${esc(tok)}">Confirmer le désabonnement</button>`:'<p class="mut">Le service est momentanément indisponible. Écrivez-nous sur WhatsApp en indiquant « STOP ».</p>'}<p class="acc-msg" id="accMsg" role="status" aria-live="polite"></p></div>`}
+function privacyView(){$('#v-dyn').innerHTML=`<div class="wrap vw prose" style="max-width:780px;padding-bottom:110px"><div class="vh"><span class="eb">Vos données</span><h1>Politique de <em>confidentialité</em></h1><p class="lead">Mercy Cares collecte uniquement ce qui est utile à votre compte, à vos commandes et aux communications que vous acceptez.</p></div>
+ <h3>Données conservées</h3><p>Votre e-mail et votre mot de passe (enregistré sous forme chiffrée, illisible même pour la boutique) ; vos nom, téléphone et adresse de livraison ; votre panier, vos favoris et vos commandes ; vos préférences de communication et l'historique de vos choix ; les notifications qui vous sont adressées ; si vous les activez, l'identifiant technique des notifications de votre appareil et votre numéro WhatsApp.</p>
+ <h3>Utilisation</h3><p>Gérer votre compte, préparer, confirmer et livrer vos commandes, vous informer de leur suivi et, seulement si vous l'avez accepté, vous envoyer promotions, offres exclusives, nouveautés et communications de la boutique. Vos données ne sont ni vendues ni cédées. Elles sont hébergées par notre prestataire technique Supabase.</p>
+ <h3>Accès</h3><p>Chaque cliente n'a accès qu'à ses propres données. Seule l'équipe Mercy Cares habilitée voit les commandes et les coordonnées nécessaires à la livraison.</p>
+ <h3>Vos droits</h3><p>Depuis votre espace, vous pouvez à tout moment modifier vos informations, retirer votre consentement pour chaque type de communication, télécharger vos données et supprimer définitivement votre compte. Chaque message WhatsApp peut être arrêté en répondant STOP. Ces droits s'exercent conformément à la loi ivoirienne n° 2013-450 relative à la protection des données à caractère personnel. Pour toute question : <a href="mailto:${esc(CFG.email)}">${esc(CFG.email)}</a>.</p>
+ <h3>Conservation</h3><p>Vos données sont conservées tant que votre compte existe. La suppression du compte efface immédiatement l'ensemble de ces informations.</p></div>`}
+
+/* ---------- Formulaires ---------- */
+const fldBad=(form,k,c)=>{const f=form.querySelector(`.fld[data-k="${k}"]`);if(f)f.classList.toggle('bad',!!c);return !!c};
+const accMsg=(t,ok)=>{const m=$('#accMsg');if(m){m.textContent=t;m.classList.toggle('ok',!!ok);m.classList.toggle('show',!!t)}};
+async function accBusy(btn,fn){if(btn){btn.disabled=true;btn.classList.add('busy')}try{return await fn()}finally{if(btn){btn.disabled=false;btn.classList.remove('busy')}}}
+
+async function accSubmit(e){const f=e.target,id=f.id;if(!/^acc|^admset$/.test(id)&&!f.classList.contains('admset'))return false;e.preventDefault();
+ const fd=new FormData(f),btn=f.querySelector('[type=submit]'),em=(fd.get('email')||'').trim().toLowerCase(),pw=fd.get('password')||'';
+ if(id==='accLogin'){let bad=fldBad(f,'email',!EMAIL_RE.test(em));bad=fldBad(f,'password',!pw)||bad;if(bad)return true;
+  await accBusy(btn,async()=>{accMsg('');const {error}=await ACC.sb.auth.signInWithPassword({email:em,password:pw});if(error)accMsg(accErr(error));else{toast('Bienvenue dans votre espace');location.hash='compte'}})}
+ else if(id==='accSignup'){const nm=(fd.get('full_name')||'').trim(),ph=cleanTel(fd.get('phone')||'');
+  let bad=fldBad(f,'full_name',nm.length<2||nm.length>80);bad=fldBad(f,'phone',!!ph&&!PHONE_RE.test(ph))||bad;bad=fldBad(f,'email',!EMAIL_RE.test(em))||bad;bad=fldBad(f,'password',!PWD_OK(pw))||bad;bad=fldBad(f,'password2',pw!==fd.get('password2'))||bad;
+  const cg=!fd.get('cgu');f.querySelector('.ck-err').classList.toggle('show',cg);if(bad||cg)return true;
+  await accBusy(btn,async()=>{accMsg('');const {data,error}=await ACC.sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:(MC.siteUrl||location.origin+location.pathname).replace(/#.*$/,''),data:{full_name:nm,phone:ph||null,marketing:!!fd.get('marketing')}}});
+   if(error){accMsg(accErr(error));return}
+   if(!data.session){f.reset();accMsg('Compte créé. Ouvrez le lien de confirmation envoyé à '+em+' pour l\'activer, puis connectez-vous.',true)}else{toast('Compte créé, bienvenue !');location.hash='compte'}})}
+ else if(id==='accForgot'){if(fldBad(f,'email',!EMAIL_RE.test(em)))return true;
+  await accBusy(btn,async()=>{const {error}=await ACC.sb.auth.resetPasswordForEmail(em,{redirectTo:(MC.siteUrl||location.origin+location.pathname).replace(/#.*$/,'')});
+   // Même message que l'adresse existe ou non : on ne révèle pas quels e-mails ont un compte.
+   if(error&&/rate|too many|security purposes/i.test(error.message))accMsg(accErr(error));else accMsg('Si un compte existe pour cette adresse, un e-mail vient d\'être envoyé avec un lien valable une heure.',true)})}
+ else if(id==='accNewPwd'||id==='accPwd'){let bad=fldBad(f,'password',!PWD_OK(pw));bad=fldBad(f,'password2',pw!==fd.get('password2'))||bad;if(bad)return true;
+  await accBusy(btn,async()=>{const {error}=await ACC.sb.auth.updateUser({password:pw});if(error){id==='accNewPwd'?accMsg(accErr(error)):toast(esc(accErr(error)));return}f.reset();ACC.recovery=false;toast('Mot de passe modifié');if(id==='accNewPwd')location.hash='compte'})}
+ else if(id==='accProfile'){const nm=(fd.get('full_name')||'').trim(),ph=cleanTel(fd.get('phone')||''),cm=fd.get('commune');
+  let bad=fldBad(f,'full_name',!!nm&&(nm.length<2||nm.length>80));bad=fldBad(f,'phone',!!ph&&!PHONE_RE.test(ph))||bad;if(bad)return true;
+  await accBusy(btn,async()=>{const patch={full_name:nm||null,phone:ph||null,commune:cm===''?null:+cm,landmark:(fd.get('landmark')||'').trim()||null,city:(fd.get('city')||'').trim()||null};
+   const {data,error}=await ACC.sb.from('profiles').update(patch).eq('id',uid()).select().maybeSingle();if(error){toast(esc(accErr(error)));return}
+   ACC.prof=data;profile={...profile,nom:data.full_name||'',tel:data.phone||'',commune:data.commune!=null?String(data.commune):'',repere:data.landmark||'',ville:data.city||''};S.set('profile',profile);toast('Informations enregistrées');renderAccount('securite')})}
+ else if(id==='accWa'){const act=e.submitter&&e.submitter.value||'on',ph=cleanTel(fd.get('wa')||'');
+  if(act==='on'){if(fldBad(f,'wa',!PHONE_RE.test(ph)))return true;await accBusy(btn,()=>accPrefSave({whatsapp_phone:ph,ch_whatsapp:true}))}
+  else await accBusy(btn,()=>accPrefSave({ch_whatsapp:false}))}
+ else if(id==='accBroadcast'){const t=(fd.get('title')||'').trim();if(fldBad(f,'title',t.length<2||t.length>120))return true;
+  const cat=fd.get('category');if(!confirm(`Envoyer « ${t} » à toutes les clientes qui ont accepté la catégorie ${NCAT[cat]} ?`))return true;
+  await accBusy(btn,async()=>{const {data,error}=await ACC.sb.rpc('admin_broadcast',{p_category:cat,p_title:t,p_body:(fd.get('body')||'').trim(),p_link:fd.get('link')||null});if(error){toast(esc(accErr(error)));return}f.reset();accAudience();toast(`Envoyé à ${data} cliente${data>1?'s':''}`)})}
+ else if(f.classList.contains('admset')){await accBusy(btn,async()=>{const {error}=await ACC.sb.rpc('admin_set_order_status',{p_order:f.dataset.adset,p_status:fd.get('status'),p_note:(fd.get('note')||'').trim()||null});if(error){toast(esc(accErr(error)));return}toast('Statut mis à jour, cliente notifiée');accAdminLoad()})}
+ return true}
+
+async function accClick(e){const t=e.target.closest('[data-accmode],[data-accout],[data-note],[data-noteall],[data-push],[data-accexport],[data-accdel],[data-sreorder],[data-unsub],[data-admf],[data-pwt],[data-pref]');if(!t)return false;
+ const d=t.dataset;
+ if(d.accmode){const box=$('#accAuth');if(box){box.outerHTML=accAuthCard(d.accmode);$('#accAuth input')?.focus()}return true}
+ if('accout' in d){await accSignOut();return true}
+ if(d.note){accOpenNote(+d.note);return true}
+ if('noteall' in d){const now=new Date().toISOString(),ids=ACC.notes.filter(n=>!n.read_at).map(n=>n.id);ACC.notes.forEach(n=>{if(!n.read_at)n.read_at=now});accBadge();renderAccount('notifications');if(ids.length){const {error}=await ACC.sb.from('notifications').update({read_at:now}).in('id',ids);if(error)toast(esc(accErr(error)))}return true}
+ if(d.push){await accBusy(t,()=>accPush(d.push==='on'));return true}
+ if('accexport' in d){await accBusy(t,accExport);return true}
+ if('accdel' in d){if(($('#s-del')?.value||'').trim().toUpperCase()!=='SUPPRIMER'){toast('Tapez SUPPRIMER pour confirmer');return true}
+  await accBusy(t,async()=>{const {error}=await ACC.sb.rpc('delete_my_account');if(error){toast(esc(accErr(error)));return}await ACC.sb.auth.signOut().catch(()=>{});accClear();toast('Votre compte a été supprimé');location.hash='accueil'});return true}
+ if(d.sreorder){const r=ACC.sorders.find(x=>x.no===d.sreorder);if(r){let n=0;r.items.forEach(i=>{if(PM[i.id]){add(i.id,i.qty,true);n++}});toast(n?'Articles ajoutés au panier':'Ces produits ne sont plus disponibles','Voir',()=>open('cart'))}return true}
+ if(d.unsub){await accBusy(t,async()=>{const {data,error}=await ACC.sb.rpc('unsubscribe',{p_token:d.unsub,p_scope:'all'});if(error)accMsg(accErr(error));else if(!data)accMsg('Lien inconnu ou expiré.');else{t.remove();accMsg('C\'est fait : vous ne recevrez plus de communications marketing. Vous pouvez changer d\'avis dans votre espace, rubrique Préférences.',true);if(ACC.prefs&&ACC.prefs.unsub_token===d.unsub)Object.assign(ACC.prefs,{promos:false,exclusives:false,news:false,shop:false,ch_whatsapp:false})}});return true}
+ if(d.admf!==undefined){ACC.adm={f:d.admf};$$('[data-admf]').forEach(b=>b.classList.toggle('on',b===t));accAdminLoad();return true}
+ if(d.pwt){const i=document.getElementById(d.pwt);if(i){i.type=i.type==='password'?'text':'password';t.setAttribute('aria-label',i.type==='password'?'Afficher le mot de passe':'Masquer le mot de passe')}return true}
+ return false}
+document.addEventListener('change',e=>{const t=e.target;if(t.matches&&t.matches('[data-pref]')&&uid()){accPrefSave({[t.dataset.pref]:t.checked})}else if(t.id==='b-cat')accAudience()});
+document.addEventListener('input',e=>{if(e.target.id==='a-password'&&$('#pwMeter')){const p=e.target.value,s=(p.length>=10)+(/[a-z]/.test(p)&&/[A-Z]/.test(p))+/\d/.test(p)+(/[^A-Za-z0-9]/.test(p)||p.length>=14);$$('#pwMeter i').forEach((i,k)=>i.classList.toggle('on',k<s));$('#pwMeter').dataset.s=s}});
 
 /* ================= Diagnostic ================= */
 /* Questions, réponses et pondérations identiques à la version précédente : seuls les libellés et les visuels sont enrichis. */
@@ -1396,7 +1712,10 @@ function route(){const h=decodeURIComponent(location.hash.slice(1))||'accueil';c
  else if(m=h.match(/^p-([a-z0-9-]+)$/)){productView(m[1]);if(PM[m[1]])title=PM[m[1]].name+' · Mercy Cares';nav='boutique'}
  else if(h==='commande'){checkoutView();title='Commande · Mercy Cares'}
  else if(m=h.match(/^suivi-([A-Z0-9-]+)$/)){trackView(m[1]);title='Suivi de commande · Mercy Cares';nav='compte'}
- else if(m=h.match(/^compte(?:-(commandes|favoris|profil))?$/)){renderAccount(m[1]);title='Mon espace · Mercy Cares';nav='compte'}
+ else if(m=h.match(/^compte(?:-(commandes|favoris|profil|notifications|preferences|securite|admin|inscription|connexion))?$/)){renderAccount(m[1]);title='Mon espace · Mercy Cares';nav='compte'}
+ else if(h==='nouveau-mot-de-passe'){accNewPwdView();title='Nouveau mot de passe · Mercy Cares';nav='compte'}
+ else if(m=h.match(/^desabonnement-([0-9a-f-]{36})$/)){accUnsubView(m[1]);title='Désabonnement · Mercy Cares'}
+ else if(h==='confidentialite'){privacyView();title='Confidentialité · Mercy Cares'}
  else if(h==='diagnostic'){qFromRes=false;quizView();nav='diagnostic';title='Diagnostic éclat · Mercy Cares'}
  else if(h==='a-propos'){aboutView();nav='a-propos'}
  else if(h==='contact')contactView();
@@ -1499,7 +1818,7 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.cm');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();geoSet(+g.dataset.cm)}});
 
 /* ================= Événements ================= */
-document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+document.addEventListener('click',async e=>{if(ACC.on&&e.target.closest&&e.target.closest('[data-accmode],[data-accout],[data-note],[data-noteall],[data-push],[data-accexport],[data-accdel],[data-sreorder],[data-unsub],[data-admf],[data-pwt]')){e.preventDefault();accClick(e);return}const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  if(d.open){e.preventDefault();open(d.open);return}
  if('close' in d){closeUI();return}
  if(d.add){add(d.add);fly(t.closest('.pc')?.querySelector('.pc-m'),t.closest('.dzr-list li')?.querySelector('.th'),t.closest('#colT')?$('#colF img.on'):null,t);if(t.classList.contains('pc-a')){t.classList.add('done');setTimeout(()=>t.classList.remove('done'),1200)}return}
@@ -1544,7 +1863,7 @@ document.addEventListener('change',e=>{const t=e.target;
  if(t.name==='commune'&&t.closest('#coForm'))renderCheckout();
  const f=t.closest('.fld.bad');if(f)f.classList.remove('bad')});
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f==='max'){F.max=+t.value;$('#maxL').textContent=fmt(F.max);clearTimeout(t._t);t._t=setTimeout(renderGrid,140)}if(t.id==='sq')renderSearch();const f=t.closest('.fld.bad');if(f)f.classList.remove('bad')});
-document.addEventListener('submit',e=>{if(e.target.id==='coForm')submitOrder(e);else if(e.target.id==='pfForm'){e.preventDefault();const fd=new FormData(e.target),tel=cleanTel(fd.get('tel')||'');$('.fld[data-k=nom]').classList.toggle('bad',(fd.get('nom')||'').trim().length<2);$('.fld[data-k=tel]').classList.toggle('bad',!!tel&&!PHONE_RE.test(tel));if($('.fld.bad'))return;profile={...profile,nom:fd.get('nom').trim(),tel,email:(fd.get('email')||'').trim(),commune:fd.get('commune'),repere:(fd.get('repere')||'').trim()};S.set('profile',profile);toast('Profil enregistré sur cet appareil');renderAccount('profil')}else e.preventDefault()});
+document.addEventListener('submit',e=>{if(ACC.on&&(/^acc/.test(e.target.id)||e.target.classList.contains('admset'))){accSubmit(e);return}if(e.target.id==='coForm')submitOrder(e);else if(e.target.id==='pfForm'){e.preventDefault();const fd=new FormData(e.target),tel=cleanTel(fd.get('tel')||'');$('.fld[data-k=nom]').classList.toggle('bad',(fd.get('nom')||'').trim().length<2);$('.fld[data-k=tel]').classList.toggle('bad',!!tel&&!PHONE_RE.test(tel));if($('.fld.bad'))return;profile={...profile,nom:fd.get('nom').trim(),tel,email:(fd.get('email')||'').trim(),commune:fd.get('commune'),repere:(fd.get('repere')||'').trim()};S.set('profile',profile);toast('Profil enregistré sur cet appareil');renderAccount('profil')}else e.preventDefault()});
 document.addEventListener('keydown',e=>{
  if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){e.preventDefault();open('search');return}
  if(e.key==='Escape'){if(uiOpen())closeUI();return}
@@ -1589,7 +1908,7 @@ addEventListener('hashchange',()=>{const to=decodeURIComponent(location.hash.sli
 addEventListener('storage',e=>{if(e.key==='mc_cart'){cart=S.get('cart',[]).filter(i=>PM[i.id]);renderCart();badges()}});
 
 /* ================= Démarrage ================= */
-renderHome();renderCart();badges();route();quoSet(0);
+renderHome();renderCart();badges();route();quoSet(0);accBoot();
 $$('[data-count]').forEach(el=>cio?cio.observe(el):0);
 silk.go();if(!introGate){requestAnimationFrame(()=>$$('#heroT .ln').forEach(l=>l.classList.add('in')));silk.hero(900)}
 }

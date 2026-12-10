@@ -1,0 +1,8 @@
+# Réglages des Edge Functions Mercy Cares.
+# Ces deux fonctions ne sont pas appelées par des clientes connectées : elles vérifient elles-mêmes
+# leur accès (secret partagé pour `dispatch`, signature Meta pour `whatsapp-webhook`).
+[functions.dispatch]
+verify_jwt = false
+
+[functions.whatsapp-webhook]
+verify_jwt = false
